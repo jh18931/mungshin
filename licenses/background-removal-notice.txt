@@ -1,0 +1,9 @@
+Background removal components
+
+ONNX Runtime Web 1.31.1
+Source: https://github.com/microsoft/onnxruntime
+License: MIT (see onnxruntime.txt)
+
+Face parsing ResNet18 ONNX model
+Source: https://github.com/yakhyo/face-parsing
+License: MIT (see face-parsing.txt)

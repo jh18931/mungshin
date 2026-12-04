@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#365848">
+  <title>멍신러닝 — 사진으로 만나는 반려견</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23365848'/%3E%3Ctext x='20' y='28' font-size='25' text-anchor='middle' fill='white'%3Em%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="사진의 시각적 특징으로 보호 중인 반려견을 추천 순서로 둘러보는 멍신러닝 데모">
+  <link rel="stylesheet" href="styles.css?v=3"><script src="vendor/ort/ort.wasm.min.js?v=1" defer></script><script src="background-removal.js?v=1" defer></script><script src="client-inference.js?v=3" defer></script><script src="app.js?v=3" defer></script>
+</head>
+<body>
+  <header class="header"><div class="header-inner">
+    <a class="brand" href="./" aria-label="멍신러닝 홈"><span class="brand-mark" aria-hidden="true"><img src="assets/dog-mark.svg" alt="" width="34" height="34"></span>멍신러닝<span class="brand-dot">.</span></a>
+    <nav aria-label="주 메뉴"><a href="#browse" class="nav-link active">반려견 둘러보기</a><button class="nav-link" id="aboutBtn">프로젝트 소개</button></nav>
+  </div></header>
+  <main class="page">
+    <section class="intro"><div><p class="eyebrow">A LITTLE CLOSER, A NEW COMPANION</p><h1>사진 한 장으로,<br class="mobile-break"> 조금 더 가까운 만남.</h1><p class="intro-copy">당신의 사진을 바탕으로, 등록된 반려견을 추천 순서로 만나보세요.</p></div></section>
+    <div class="workspace" id="browse">
+      <aside class="query-panel" aria-label="사진 입력">
+        <div class="panel-heading"><span class="step-number">01</span><h2>당신의 사진</h2><button id="quickSample" class="quick-sample">예시로 시작</button></div>
+        <p class="panel-copy">한 사람의 얼굴이 잘 보이는 사진을 올려주세요. 배경을 자동으로 지운 뒤 눈 위치를 간단히 지정해요.</p>
+        <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button class="upload-zone" id="uploadZone" aria-label="사진 올리기"><span class="upload-icon" id="uploadIcon"></span><strong>사진을 올려주세요</strong><span>배경은 자동으로 정리해요</span><small>JPG, PNG, WebP · 최대 10MB<br>권장 512×512 이상 · 사진은 전송되지 않아요</small></button>
+        <div id="queryPreview" class="query-preview" hidden><img id="queryImage" alt="추천에 사용할 얼굴 사진"><span class="ready-badge"><i></i>사진 준비 완료</span><button id="editPhoto" class="preview-edit" aria-label="사진 영역과 눈 위치 수정"></button></div>
+        <div class="photo-actions" id="photoActions" hidden><button id="changePhoto">다른 사진 선택</button><button id="clearPhoto">초기화</button></div>
+        <button class="primary-button" id="matchBtn" disabled><span id="matchIcon"></span><span id="matchText">추천 순서 보기</span></button>
+        <p class="query-status" id="queryStatus" role="status" aria-live="polite">사진은 이 기기에서만 처리돼요.</p>
+        <div class="sample-section"><div class="sample-heading"><span>먼저 가볍게 살펴볼까요?</span><span class="sample-caption">예시 사진</span></div><div class="sample-list" id="samples"></div><p class="sample-note">예시를 선택하면 바로 시작할 수 있어요.</p></div>
+        <div class="how-note"><span id="infoIcon"></span><p>색상과 질감 등 사진의 시각적 특징을<br>바탕으로 후보의 순서를 정해요.</p></div>
+      </aside>
+      <section class="results" aria-label="반려견 목록">
+        <div class="result-heading"><div><p class="section-label" id="resultLabel">작은 인연을 기다리는</p><h2 id="resultTitle">반려견 둘러보기 <span id="resultCount">20</span></h2></div><button id="favoriteFilter" class="favorite-filter" aria-pressed="false"><span id="favoriteFilterIcon"></span><span>관심 목록</span><span id="favoriteCount">0</span></button></div>
+        <div class="shelter-selector"><label for="shelterSelect">지역 · 보호소</label><select id="shelterSelect"><option value="all">전체 보호소</option></select></div><div class="result-toolbar"><p id="resultDescription">사진을 선택하면 추천 순서로 보여드려요.</p><span id="sortLabel"><span id="sortIcon"></span>등록순</span></div>
+        <div class="result-message" id="resultMessage" role="status" hidden></div>
+        <div class="dog-grid" id="dogGrid" aria-live="polite"><div class="catalog-loading">반려견 목록을 불러오고 있어요.</div></div>
+        <p class="gallery-footnote">국가동물보호정보시스템 공고 · 2026.11.19 수집. 현재 보호·입양 여부는 각 공고에서 확인해 주세요.</p>
+      </section>
+    </div>
+    <footer class="footer"><span>멍신러닝<span class="brand-dot">.</span></span><p>사진에서 시작되는, 새로운 가능성.</p><span class="footer-credit">INHA UNIVERSITY · MACHINE LEARNING</span></footer>
+  </main>
+
+  <dialog id="editor" class="editor-dialog" aria-labelledby="editorTitle"><div class="dialog-top"><div><p class="section-label">사진 준비하기</p><h2 id="editorTitle">얼굴 영역을 맞춰주세요</h2></div><button class="icon-button" id="closeEditor" aria-label="사진 편집 닫기"></button></div><div class="editor-layout"><div class="canvas-wrap"><canvas id="editCanvas" width="512" height="512" tabindex="0" aria-label="얼굴 사진 편집 영역"></canvas></div><div class="editor-side"><ol class="editor-steps" id="editorSteps"><li data-step="crop"><span>1</span>얼굴 영역</li><li data-step="mask"><span>2</span>배경 정리</li><li data-step="eyes"><span>3</span>눈 위치</li></ol><p id="editorHelp">사진을 움직이거나 확대해 머리 전체가 들어오도록 맞춰주세요.</p><div id="zoomControl"><label for="zoom">사진 확대 <output id="zoomValue">1.0×</output></label><input id="zoom" type="range" min="1" max="6" value="1" step="0.02"></div><div class="editor-tip" id="editorTip" aria-live="polite">머리카락과 귀까지 포함하면 좋아요.</div><div class="auto-background-row" id="autoBackgroundRow" hidden><button class="auto-background-button" id="autoBackground" type="button">자동 배경 삭제</button><span>이 기기에서만 처리</span></div><button class="text-button" id="resetEditor">위치 초기화</button><div class="editor-bottom"><button class="secondary-button" id="editorBack" hidden>이전</button><button class="primary-button" id="editorNext">다음: 배경 정리</button></div><p class="editor-privacy">준비한 사진은 저장하거나 전송하지 않아요.</p></div></div></dialog>
+  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailName"><button class="icon-button dialog-close" id="closeDetail" aria-label="상세 사진 닫기"></button><div class="detail-image"><img id="detailImage" alt=""></div><div class="detail-body"><p class="section-label" id="detailRank">등록된 반려견</p><h2 id="detailName"></h2><span class="detail-id" id="detailId"></span><p id="detailSource"></p><div class="source-actions"><button class="secondary-button" id="toggleOriginal">원본 사진 보기</button><a class="secondary-button source-link" id="sourceNotice" target="_blank" rel="noopener noreferrer">공식 공고 보기 ↗</a></div><button class="secondary-button" id="detailFavorite"></button></div></dialog>
+  <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle"><button class="icon-button dialog-close" id="closeAbout" aria-label="프로젝트 소개 닫기"></button><span class="about-symbol" aria-hidden="true">m.</span><h2 id="aboutTitle">주인을 보면<br>개가 보일까요?</h2><p>사람과 반려견의 사진에서 시각적 특징을 추출해 실제 짝 관계를 학습한 프로젝트입니다. 그 모델을 이용해, 등록된 후보를 사진 기반 추천 순서로 보여줍니다.</p><dl><div><dt>입력</dt><dd>사람 사진 한 장</dd></div><div><dt>후보</dt><dd>등록된 반려견 <span id="aboutCandidateCount">20</span>마리</dd></div><div><dt>모델</dt><dd>HOG · LBP · HSV · 눈 LBP → PCA → 로지스틱</dd></div></dl><p class="about-fine">사진 기반의 탐색을 돕는 시연입니다. 성격이나 실제 입양 적합성을 판단하지 않습니다.</p></dialog>
+</body></html>
